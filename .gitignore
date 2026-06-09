@@ -35,3 +35,15 @@ next-env.d.ts
 # logs
 logs
 *.log
+
+# PDF files
+*.pdf
+
+# OpenSpec — changes em progresso e archives locais
+openspec/changes/
+
+# Ferramentas de AI e agentes
+.agent/
+.claude/
+.codex/
+.cursor/
