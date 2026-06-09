@@ -16,6 +16,7 @@ export interface V5ProposalTemplate {
   fields?: TemplateField[];
   sourceType?: 'pdf' | 'docx' | 'built-in';
   templateHTML?: string;
+  templateType?: 'orcamento' | 'default';
 }
 
 const DEFAULT_TEMPLATES: V5ProposalTemplate[] = [
@@ -57,6 +58,22 @@ const DEFAULT_TEMPLATES: V5ProposalTemplate[] = [
       { id: genId(), type: 'deliverables', items: [{ id: genId(), name: 'Serviço Express', desc: 'Entrega em 48h', value: 1500 }] },
       { id: genId(), type: 'signatures', clientName: '[Nome do Cliente]', rocketResponsible: 'Diretor ROCKET' }
     ],
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: "template-orcamento",
+    name: "Orçamento Profissional",
+    description: "Template completo para orçamentos de serviços: prestador, itens, métodos de pagamento e assinaturas.",
+    category: "Vendas",
+    templateType: "orcamento",
+    sourceType: "built-in",
+    fields: [],
+    visualIdentity: {
+      primaryColor: "#00B4B4",
+      secondaryColor: "#007F7F",
+      fontFamily: "Inter",
+    },
+    defaultBlocks: [],
     createdAt: new Date().toISOString(),
   },
   {
@@ -120,6 +137,13 @@ export const useTemplateStore = create<TemplateStore>()(
     {
       name: "rocket-templates-storage",
       storage: createJSONStorage(() => localStorage),
+      onRehydrateStorage: () => (state) => {
+        if (!state) return;
+        // Garantir que templates padrão estejam sempre presentes
+        const defaultIds = new Set(DEFAULT_TEMPLATES.map((t) => t.id));
+        const userTemplates = state.templates.filter((t) => !defaultIds.has(t.id));
+        state.templates = [...DEFAULT_TEMPLATES, ...userTemplates];
+      },
     }
   )
 );

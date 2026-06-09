@@ -63,7 +63,9 @@ const TemplateCard = memo(function TemplateCard({
   onFill: (id: string) => void;
   onDelete: (e: React.MouseEvent, id: string) => void;
 }) {
+  const isOrcamento = template.templateType === "orcamento";
   const hasFields = (template.fields?.length ?? 0) > 0;
+  const showFillButton = hasFields || isOrcamento;
   const sourceType = template.sourceType ?? "built-in";
 
   const sourceLabel: Record<string, string> = {
@@ -93,13 +95,23 @@ const TemplateCard = memo(function TemplateCard({
         }}
       >
         <div className="absolute top-4 right-4 flex gap-1.5">
-          <span className="bg-white/85 backdrop-blur text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider text-rocket-dark shadow-sm">
-            {sourceLabel[sourceType] || template.category}
-          </span>
+          {isOrcamento ? (
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm" style={{ backgroundColor: "#00B4B4", color: "#fff" }}>
+              Orçamento
+            </span>
+          ) : (
+            <span className="bg-white/85 backdrop-blur text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider text-rocket-dark shadow-sm">
+              {sourceLabel[sourceType] || template.category}
+            </span>
+          )}
         </div>
 
         <div className="absolute bottom-4 left-4 flex gap-1.5">
-          {hasFields ? (
+          {isOrcamento ? (
+            <span className="text-[10px] font-bold px-2 py-1 rounded-lg shadow-sm" style={{ backgroundColor: "rgba(0,180,180,0.15)", color: "#00B4B4" }}>
+              Formulário estruturado
+            </span>
+          ) : hasFields ? (
             <span className="bg-white/80 backdrop-blur text-[10px] font-bold px-2 py-1 rounded-lg text-blue-700 shadow-sm">
               {template.fields!.length} campo{template.fields!.length !== 1 ? "s" : ""}
             </span>
@@ -132,10 +144,11 @@ const TemplateCard = memo(function TemplateCard({
           </span>
         </div>
 
-        {hasFields ? (
+        {showFillButton ? (
           <button
             onClick={() => onFill(template.id)}
-            className="w-full py-2.5 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition-all duration-200 bg-blue-600 text-white hover:bg-blue-700 shadow-sm"
+            className="w-full py-2.5 rounded-lg flex items-center justify-center gap-2 text-sm font-bold transition-all duration-200 text-white shadow-sm"
+            style={{ backgroundColor: isOrcamento ? "#00B4B4" : "#2563EB" }}
           >
             <PenLine className="w-4 h-4" />
             Preencher
