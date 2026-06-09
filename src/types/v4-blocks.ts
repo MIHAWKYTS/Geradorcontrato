@@ -1,3 +1,26 @@
+export interface TemplateField {
+  id: string;
+  name: string;
+  label: string;
+  originalText: string;
+  type: 'text' | 'number' | 'date' | 'currency';
+}
+
+export interface CandidateField {
+  id: string;
+  originalText: string;
+  type: 'code' | 'currency' | 'date' | 'text';
+  blockIndex: number;
+}
+
+export interface VisualIdentity {
+  primaryColor: string;
+  secondaryColor: string;
+  fontFamily: string;
+}
+
+export type TemplateCategory = 'Vendas' | 'RH' | 'Projetos' | 'Geral';
+
 export type V4BlockType = 'cover' | 'text' | 'deliverables' | 'investment' | 'gallery' | 'signatures' | 'page-break';
 
 export interface BaseBlock {

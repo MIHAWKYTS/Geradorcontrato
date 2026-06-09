@@ -1,12 +1,21 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { ProposalTemplate, VisualIdentity } from "@/types/blocks";
-import { V4ProposalBlock } from "@/types/v4-blocks";
+import { VisualIdentity, TemplateCategory, V4ProposalBlock, TemplateField } from "@/types/v4-blocks";
 
 const genId = () => Math.random().toString(36).substring(2, 10);
 
-export interface V5ProposalTemplate extends Omit<ProposalTemplate, 'defaultBlocks'> {
+export interface V5ProposalTemplate {
+  id: string;
+  name: string;
+  description: string;
+  category: TemplateCategory;
+  thumbnailUrl?: string;
+  visualIdentity: VisualIdentity;
   defaultBlocks: V4ProposalBlock[];
+  createdAt: string;
+  fields?: TemplateField[];
+  sourceType?: 'pdf' | 'docx' | 'built-in';
+  templateHTML?: string;
 }
 
 const DEFAULT_TEMPLATES: V5ProposalTemplate[] = [
@@ -15,6 +24,8 @@ const DEFAULT_TEMPLATES: V5ProposalTemplate[] = [
     name: "Modelo ROCKET 2026",
     description: "Template padrão completo para propostas comerciais de alto impacto.",
     category: "Vendas",
+    sourceType: "built-in",
+    fields: [],
     visualIdentity: {
       primaryColor: "#FF0000",
       secondaryColor: "#1A1A1A",
@@ -34,6 +45,8 @@ const DEFAULT_TEMPLATES: V5ProposalTemplate[] = [
     name: "Modelo Contrato Rápido",
     description: "Template enxuto para fechamentos rápidos e escopos reduzidos.",
     category: "Vendas",
+    sourceType: "built-in",
+    fields: [],
     visualIdentity: {
       primaryColor: "#2563EB",
       secondaryColor: "#1F2937",
@@ -51,6 +64,8 @@ const DEFAULT_TEMPLATES: V5ProposalTemplate[] = [
     name: "Modelo Parceria Internacional",
     description: "Template focado em dados, inglês/português, com estilo sóbrio.",
     category: "Projetos",
+    sourceType: "built-in",
+    fields: [],
     visualIdentity: {
       primaryColor: "#10B981",
       secondaryColor: "#064E3B",

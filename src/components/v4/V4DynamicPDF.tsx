@@ -1,7 +1,6 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
-import { V4ProposalBlock } from '@/types/v4-blocks';
-import { VisualIdentity } from '@/types/blocks';
+import { V4ProposalBlock, VisualIdentity } from '@/types/v4-blocks';
 
 // Estilos estáticos base
 const styles = StyleSheet.create({

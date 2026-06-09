@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { V4ProposalBlock, DeliverablesBlock } from '@/types/v4-blocks';
-import { VisualIdentity } from '@/types/blocks';
+import { V4ProposalBlock, DeliverablesBlock, VisualIdentity } from '@/types/v4-blocks';
 
 interface V4Store {
   blocks: V4ProposalBlock[];
