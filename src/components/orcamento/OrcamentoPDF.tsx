@@ -3,73 +3,91 @@ import { OrcamentoData, MASTER, calcTotal } from "./OrcamentoForm";
 
 const TEAL = MASTER.teal;
 const DARK = "#1a1a1a";
-const GRAY = "#666666";
+const GRAY = "#777777";
 const LIGHT_GRAY = "#f5f5f5";
-const BORDER = "#e0e0e0";
+const BORDER = "#e8e8e8";
 
 const styles = StyleSheet.create({
   page: { fontFamily: "Helvetica", fontSize: 10, color: DARK, backgroundColor: "#ffffff" },
 
-  // Header
-  header: { backgroundColor: TEAL, paddingHorizontal: 32, paddingVertical: 20 },
-  headerCompany: { fontSize: 18, fontFamily: "Helvetica-Bold", color: "#ffffff", marginBottom: 4 },
-  headerPhone: { fontSize: 11, color: "#e0ffff" },
+  // Header — centralizado como no master
+  header: { backgroundColor: TEAL, paddingHorizontal: 32, paddingVertical: 24, alignItems: "center" },
+  headerCompany: { fontSize: 20, fontFamily: "Helvetica-Bold", color: "#ffffff", marginBottom: 3 },
+  headerPhone: { fontSize: 10, color: "rgba(255,255,255,0.85)" },
 
-  // Title block
-  titleBlock: { paddingHorizontal: 32, paddingVertical: 20, borderBottomWidth: 1, borderBottomColor: BORDER },
-  titleLabel: { fontSize: 22, fontFamily: "Helvetica-Bold", color: DARK, marginBottom: 4 },
-  titleNumber: { fontSize: 13, color: TEAL, fontFamily: "Helvetica-Bold" },
+  // Title block — centralizado
+  titleBlock: {
+    paddingHorizontal: 32, paddingTop: 28, paddingBottom: 20,
+    borderBottomWidth: 1, borderBottomColor: BORDER,
+    alignItems: "center",
+  },
+  titleLabel: { fontSize: 26, fontFamily: "Helvetica-Bold", color: DARK, marginBottom: 5 },
+  titleNumber: { fontSize: 12, color: TEAL, fontFamily: "Helvetica-Bold" },
 
   // Section
-  section: { paddingHorizontal: 32, paddingTop: 18, paddingBottom: 4 },
-  sectionTitle: { fontSize: 11, fontFamily: "Helvetica-Bold", color: DARK, marginBottom: 8, flexDirection: "row", alignItems: "center" },
-  sectionIcon: { color: TEAL, marginRight: 6, fontSize: 11 },
-  bodyText: { fontSize: 10, color: GRAY, lineHeight: 1.5 },
+  section: { paddingHorizontal: 32, paddingTop: 22, paddingBottom: 2 },
+  sectionHeader: { flexDirection: "row", alignItems: "center", marginBottom: 10, borderBottomWidth: 1, borderBottomColor: BORDER, paddingBottom: 6 },
+  sectionIcon: { color: TEAL, marginRight: 6, fontSize: 12, fontFamily: "Helvetica-Bold" },
+  sectionTitle: { fontSize: 12, fontFamily: "Helvetica-Bold", color: DARK },
+  bodyText: { fontSize: 10, color: GRAY, lineHeight: 1.6 },
 
   // Bullets
-  bullet: { flexDirection: "row", marginBottom: 4 },
-  bulletDot: { width: 12, color: TEAL, fontSize: 10 },
-  bulletText: { flex: 1, fontSize: 10, color: GRAY, lineHeight: 1.4 },
+  bullet: { flexDirection: "row", marginBottom: 5, marginLeft: 4 },
+  bulletDot: { width: 12, color: GRAY, fontSize: 10 },
+  bulletText: { flex: 1, fontSize: 10, color: GRAY, lineHeight: 1.5 },
 
-  // Table
-  tableHeader: { flexDirection: "row", backgroundColor: LIGHT_GRAY, borderTopWidth: 1, borderBottomWidth: 1, borderColor: BORDER, paddingVertical: 6, paddingHorizontal: 8 },
-  tableRow: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: BORDER, paddingVertical: 6, paddingHorizontal: 8 },
-  tableColDesc: { flex: 3, fontSize: 9 },
-  tableColQtd: { width: 40, textAlign: "center", fontSize: 9 },
-  tableColUnit: { width: 70, textAlign: "right", fontSize: 9 },
-  tableColTotal: { width: 70, textAlign: "right", fontSize: 9 },
-  tableHeaderText: { fontFamily: "Helvetica-Bold", fontSize: 9, color: DARK },
-  totalRow: { flexDirection: "row", justifyContent: "flex-end", paddingHorizontal: 8, paddingTop: 8 },
-  totalLabel: { fontFamily: "Helvetica-Bold", fontSize: 11, color: DARK, marginRight: 8 },
-  totalValue: { fontFamily: "Helvetica-Bold", fontSize: 11, color: TEAL, width: 70, textAlign: "right" },
+  // Table — mais próximo do master
+  tableWrap: { marginHorizontal: 32, borderRadius: 4, borderWidth: 1, borderColor: BORDER, overflow: "hidden" },
+  tableHeader: { flexDirection: "row", backgroundColor: LIGHT_GRAY, paddingVertical: 7, paddingHorizontal: 10 },
+  tableRow: { flexDirection: "row", borderTopWidth: 1, borderTopColor: BORDER, paddingVertical: 8, paddingHorizontal: 10 },
+  tableColDesc: { flex: 3, fontSize: 9, color: DARK },
+  tableColQtd: { width: 48, textAlign: "center", fontSize: 9, color: GRAY },
+  tableColUnit: { width: 72, textAlign: "right", fontSize: 9, color: GRAY },
+  tableColTotal: { width: 72, textAlign: "right", fontSize: 9, fontFamily: "Helvetica-Bold", color: DARK },
+  tableHeaderText: { fontFamily: "Helvetica-Bold", fontSize: 8, color: GRAY, textTransform: "uppercase" },
+  totalRow: {
+    flexDirection: "row", justifyContent: "flex-end", alignItems: "center",
+    borderTopWidth: 1, borderTopColor: BORDER,
+    paddingVertical: 8, paddingHorizontal: 10,
+  },
+  totalLabel: { fontSize: 11, fontFamily: "Helvetica-Bold", color: DARK, marginRight: 12 },
+  totalValue: { fontSize: 11, fontFamily: "Helvetica-Bold", color: TEAL, width: 72, textAlign: "right" },
 
-  // Payment
-  paymentRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 32, paddingTop: 6 },
-  paymentItem: { flexDirection: "row", alignItems: "center", marginRight: 16 },
-  checkbox: { width: 12, height: 12, borderWidth: 1, borderColor: GRAY, marginRight: 5, alignItems: "center", justifyContent: "center" },
-  checkboxChecked: { width: 12, height: 12, borderWidth: 1, borderColor: TEAL, backgroundColor: TEAL, marginRight: 5, alignItems: "center", justifyContent: "center" },
-  checkMark: { color: "#ffffff", fontSize: 8, fontFamily: "Helvetica-Bold" },
-  paymentLabel: { fontSize: 10, color: GRAY },
+  // Payment — pills como no master
+  paymentRow: { flexDirection: "row", flexWrap: "wrap", paddingHorizontal: 32, paddingTop: 8, gap: 6 },
+  pill: {
+    flexDirection: "row", alignItems: "center",
+    paddingHorizontal: 10, paddingVertical: 5,
+    borderRadius: 4, borderWidth: 1,
+  },
+  pillActive: { backgroundColor: `${TEAL}18`, borderColor: TEAL },
+  pillInactive: { backgroundColor: LIGHT_GRAY, borderColor: BORDER },
+  pillText: { fontSize: 9, fontFamily: "Helvetica-Bold" },
+  pillTextActive: { color: TEAL },
+  pillTextInactive: { color: GRAY },
 
-  // Signatures page
-  sigPage: { paddingHorizontal: 32, paddingTop: 60 },
-  sigRow: { flexDirection: "row", justifyContent: "space-between", marginTop: 80 },
-  sigBlock: { width: "42%" },
-  sigLine: { borderBottomWidth: 1, borderBottomColor: DARK, marginBottom: 6 },
-  sigName: { fontSize: 10, color: DARK, fontFamily: "Helvetica-Bold", textAlign: "center" },
+  // Signatures page — sem header, layout limpo como master
+  sigPage: { flex: 1, paddingHorizontal: 56, paddingTop: 56, paddingBottom: 40 },
+  sigPageTitle: { flexDirection: "row", alignItems: "center", marginBottom: 4 },
+  sigPageTitleText: { fontSize: 18, fontFamily: "Helvetica-Bold", color: DARK },
+  sigPageSub: { fontSize: 10, color: GRAY, marginBottom: 100 },
+  sigRow: { flexDirection: "row", justifyContent: "space-between" },
+  sigBlock: { width: "44%" },
+  sigLine: { borderBottomWidth: 1, borderBottomColor: "#999", marginBottom: 8 },
+  sigName: { fontSize: 10, color: DARK, textAlign: "center" },
   sigRole: { fontSize: 9, color: GRAY, textAlign: "center", marginTop: 2 },
-  sigFooter: { marginTop: 60, textAlign: "center", fontSize: 9, color: GRAY },
+  sigFooter: { marginTop: 40, textAlign: "center", fontSize: 10, fontFamily: "Helvetica-Bold", color: DARK },
 });
 
 function formatBRL(v: number) {
   return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-function SectionTitle({ icon, title }: { icon: string; title: string }) {
+function SectionHeader({ icon, title }: { icon: string; title: string }) {
   return (
-    <View style={styles.sectionTitle}>
+    <View style={styles.sectionHeader}>
       <Text style={styles.sectionIcon}>{icon}</Text>
-      <Text style={{ fontFamily: "Helvetica-Bold", fontSize: 11, color: DARK }}>{title}</Text>
+      <Text style={styles.sectionTitle}>{title}</Text>
     </View>
   );
 }
@@ -85,22 +103,23 @@ export default function OrcamentoPDF({ data }: Props) {
     <Document>
       {/* ── Página 1: Conteúdo ─────────────────────────────────────────────────── */}
       <Page size="A4" style={styles.page}>
-        {/* Header */}
+
+        {/* Header centralizado */}
         <View style={styles.header}>
           <Text style={styles.headerCompany}>{MASTER.empresa}</Text>
           <Text style={styles.headerPhone}>{MASTER.telefone}</Text>
         </View>
 
-        {/* Title block */}
+        {/* Título centralizado */}
         <View style={styles.titleBlock}>
           <Text style={styles.titleLabel}>Orçamento</Text>
-          <Text style={styles.titleNumber}>{data.numero}</Text>
+          <Text style={styles.titleNumber}>[{data.numero}]</Text>
         </View>
 
         {/* Relatório Inicial */}
         {data.relatorio ? (
           <View style={styles.section}>
-            <SectionTitle icon=">" title="Relatório Inicial" />
+            <SectionHeader icon=">" title="Relatório inicial" />
             <Text style={styles.bodyText}>{data.relatorio}</Text>
           </View>
         ) : null}
@@ -108,7 +127,7 @@ export default function OrcamentoPDF({ data }: Props) {
         {/* Atividades */}
         {data.atividades.filter(Boolean).length > 0 ? (
           <View style={styles.section}>
-            <SectionTitle icon=">" title="Descrição das Atividades" />
+            <SectionHeader icon=">" title="Descrição das atividades" />
             {data.atividades.filter(Boolean).map((ativ, i) => (
               <View key={i} style={styles.bullet}>
                 <Text style={styles.bulletDot}>•</Text>
@@ -119,33 +138,33 @@ export default function OrcamentoPDF({ data }: Props) {
         ) : null}
 
         {/* Tabela de Preços */}
-        <View style={[styles.section, { paddingBottom: 0 }]}>
-          <SectionTitle icon="$" title="Preços" />
+        <View style={styles.section}>
+          <SectionHeader icon="$" title="Preços" />
         </View>
-        <View style={{ paddingHorizontal: 32 }}>
+        <View style={styles.tableWrap}>
           <View style={styles.tableHeader}>
             <Text style={[styles.tableColDesc, styles.tableHeaderText]}>Descrição</Text>
-            <Text style={[styles.tableColQtd, styles.tableHeaderText]}>Qtd</Text>
-            <Text style={[styles.tableColUnit, styles.tableHeaderText]}>Unitário</Text>
+            <Text style={[styles.tableColQtd, styles.tableHeaderText]}>Qtde.</Text>
+            <Text style={[styles.tableColUnit, styles.tableHeaderText]}>Valor unit.</Text>
             <Text style={[styles.tableColTotal, styles.tableHeaderText]}>Total</Text>
           </View>
           {data.itens.map((item, i) => (
             <View key={i} style={styles.tableRow}>
               <Text style={styles.tableColDesc}>{item.descricao || "-"}</Text>
-              <Text style={styles.tableColQtd}>{item.qtd}</Text>
+              <Text style={styles.tableColQtd}>{item.qtd} serv.</Text>
               <Text style={styles.tableColUnit}>{formatBRL(item.unitario)}</Text>
               <Text style={styles.tableColTotal}>{formatBRL(item.qtd * item.unitario)}</Text>
             </View>
           ))}
           <View style={styles.totalRow}>
-            <Text style={styles.totalLabel}>Total:</Text>
+            <Text style={styles.totalLabel}>Total</Text>
             <Text style={styles.totalValue}>{formatBRL(total)}</Text>
           </View>
         </View>
 
-        {/* Métodos de Pagamento */}
-        <View style={[styles.section, { paddingBottom: 0 }]}>
-          <SectionTitle icon="o" title="Métodos de Pagamento" />
+        {/* Métodos de Pagamento — pills */}
+        <View style={styles.section}>
+          <SectionHeader icon="o" title="Métodos de pagamento" />
         </View>
         <View style={styles.paymentRow}>
           {(
@@ -155,35 +174,31 @@ export default function OrcamentoPDF({ data }: Props) {
               { key: "transferencia", label: "Transferência" },
               { key: "cartao", label: "Cartão" },
             ] as const
-          ).map(({ key, label }) => (
-            <View key={key} style={styles.paymentItem}>
-              <View style={data.pagamentos[key] ? styles.checkboxChecked : styles.checkbox}>
-                {data.pagamentos[key] && <Text style={styles.checkMark}>✓</Text>}
+          ).map(({ key, label }) =>
+            data.pagamentos[key] ? (
+              <View key={key} style={[styles.pill, styles.pillActive]}>
+                <Text style={[styles.pillText, styles.pillTextActive]}>{label}</Text>
               </View>
-              <Text style={styles.paymentLabel}>{label}</Text>
-            </View>
-          ))}
+            ) : null
+          )}
         </View>
 
         {/* Condições */}
         {data.condicoes ? (
-          <View style={[styles.section, { paddingTop: 16 }]}>
-            <SectionTitle icon=">" title="Condições de Contrato" />
+          <View style={[styles.section, { paddingTop: 18 }]}>
+            <SectionHeader icon=">" title="Condições de contrato" />
             <Text style={styles.bodyText}>{data.condicoes}</Text>
           </View>
         ) : null}
       </Page>
 
-      {/* ── Página 2: Assinaturas ──────────────────────────────────────────────── */}
+      {/* ── Página 2: Assinaturas — sem header, layout limpo ──────────────────── */}
       <Page size="A4" style={styles.page}>
-        <View style={styles.header}>
-          <Text style={styles.headerCompany}>{MASTER.empresa}</Text>
-          <Text style={styles.headerPhone}>{MASTER.telefone}</Text>
-        </View>
-
         <View style={styles.sigPage}>
-          <Text style={{ fontSize: 16, fontFamily: "Helvetica-Bold", color: DARK, marginBottom: 4 }}>Assinaturas</Text>
-          <Text style={{ fontSize: 10, color: GRAY }}>Orçamento {data.numero}</Text>
+          <View style={styles.sigPageTitle}>
+            <Text style={styles.sigPageTitleText}>Assinaturas</Text>
+          </View>
+          <Text style={styles.sigPageSub}>Orçamento {data.numero}</Text>
 
           <View style={styles.sigRow}>
             <View style={styles.sigBlock}>
